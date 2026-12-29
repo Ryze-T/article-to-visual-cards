@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">04 · 事件路由</div>
+    <h1 class="xsmall">后续事件直通 Worker，<span class="accent-teal">绕过 Router</span></h1>
+    <p class="lead">Router 只负责新任务的冷启动与跨任务协调；同一 Thread 的后续事件由程序直接发给已订阅的 Worker。</p>
+    <svg width="948" height="600" viewBox="0 0 948 600" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p5-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+        <marker id="p5-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+        <marker id="p5-g" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#58696D"/></marker>
+      </defs>
+      <rect x="40" y="40" width="200" height="74" rx="16" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/>
+      <text x="60" y="72" font-size="19" font-weight="750" fill="#355F89">新事件</text>
+      <text x="60" y="98" font-size="16" fill="#58696D">Thread 初始事件</text>
+      <path d="M240 77 C270 77, 280 82, 298 90" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p5-t)"/>
+      <rect x="304" y="34" width="190" height="100" rx="18" fill="#E0F0EA" stroke="#14766E" stroke-width="2.5"/>
+      <text x="326" y="70" font-size="21" font-weight="750" fill="#0E5B55">Router</text>
+      <text x="326" y="98" font-size="16" fill="#17272E">冷启动 · 分派未订阅事件</text>
+      <text x="326" y="122" font-size="15" fill="#58696D">建立 Worker 与订阅关系</text>
+      <path d="M494 78 C560 78, 590 62, 636 58" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p5-o)"/>
+      <path d="M494 100 C560 100, 590 136, 636 148" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p5-o)"/>
+      <text x="500" y="54" font-size="15" font-weight="700" fill="#9E421E">冷启动 / 订阅</text>
+      <rect x="646" y="28" width="244" height="66" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+      <text x="668" y="58" font-size="19" font-weight="750" fill="#17272E">Worker A · 已订阅</text>
+      <text x="668" y="80" font-size="15" fill="#58696D">Thread T1</text>
+      <rect x="646" y="116" width="244" height="66" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+      <text x="668" y="146" font-size="19" font-weight="750" fill="#17272E">Worker B · 已订阅</text>
+      <text x="668" y="168" font-size="15" fill="#58696D">Thread T1 · 多对多</text>
+      <rect x="40" y="292" width="200" height="74" rx="16" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/>
+      <text x="60" y="324" font-size="19" font-weight="750" fill="#355F89">后续事件</text>
+      <text x="60" y="350" font-size="16" fill="#58696D">同一 Thread T1</text>
+      <path d="M240 329 C270 329, 280 334, 298 342" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p5-t)"/>
+      <rect x="304" y="286" width="190" height="104" rx="18" fill="#E0F0EA" stroke="#14766E" stroke-width="2.5"/>
+      <text x="326" y="322" font-size="20" font-weight="750" fill="#0E5B55">程序直通</text>
+      <text x="326" y="350" font-size="16" fill="#17272E">Fast Path</text>
+      <text x="326" y="374" font-size="15" fill="#58696D">按订阅关系直接投递</text>
+      <path d="M494 318 C560 318, 600 110, 642 82" fill="none" stroke="#14766E" stroke-width="3" marker-end="url(#p5-t)"/>
+      <path d="M494 344 C560 344, 600 180, 642 160" fill="none" stroke="#14766E" stroke-width="3" marker-end="url(#p5-t)"/>
+      <text x="520" y="392" font-size="17" font-weight="750" fill="#0E5B55">已订阅：直通 Worker</text>
+      <text x="520" y="416" font-size="16" fill="#58696D">不经过 Router 转发</text>
+      <path d="M142 292 C200 220, 280 170, 350 136" fill="none" stroke="#58696D" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#p5-g)"/>
+      <text x="90" y="212" font-size="15" fill="#58696D">Router 仍观测所有事件</text>
+      <text x="90" y="234" font-size="15" fill="#58696D">但只分派未订阅的新事件</text>
+      
+      <rect x="40" y="440" width="868" height="120" rx="18" fill="#FFFDF8" stroke="rgba(23,39,46,.16)" stroke-width="2"/>
+      <text x="64" y="478" font-size="20" font-weight="750" fill="#17272E">路由规则</text>
+      <text x="64" y="510" font-size="18" fill="#17272E">· 初始事件：Router 创建 Worker 并建立 Thread 订阅。</text>
+      <text x="64" y="538" font-size="18" fill="#17272E">· 后续事件：程序直通所有订阅者；订阅多对多；关键结论仍汇报 Router。</text>
+    </svg>
+    <div class="figcap"><b>图 4.1</b> 已订阅的后续事件走程序直通，绕过 Router；Router 只观测全局并处理未订阅的新事件。</div>
+    <div class="callout" style="margin-top:18px"><strong>7.1 实验对照：</strong>去掉直通后，任务完成时间基本一致，但 Router 决定数增加约 30%，读缓存 token 从 2323 万增至 3177 万（约 +37%）。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">05 / 14</div></div>
+</div></body></html>

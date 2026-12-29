@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">11 · 开放问题（一）</div>
+    <h1 class="small">规模、协作与 A2A，<span class="accent-orange">仍没有定论</span></h1>
+    <p class="lead">当前方案能低复杂度运作，很大程度来自工程与场景简化；超出这些简化后，仍有三个问题需要回答。</p>
+    <table class="table" style="margin-top:10px">
+      <tr><th style="width:110px">编号</th><th style="width:280px">问题</th><th>具体未解之处</th></tr>
+      <tr><td>01</td><td><strong>双层架构如何扩展</strong><br>Router 何时切分？Worker 何时直连？</td><td>任务规模扩大、耦合度提高后，Router 层的水平切分粒度、同层 Worker 是否/如何直接通信与协作拓扑仍待场景检验；Router 与模型协同设计（Co-design）值得探索；跨月长程记忆是主要瓶颈。</td></tr>
+      <tr><td>02</td><td><strong>脱离 Session 后如何协作</strong><br>产品形态与中途介入</td><td>底层多会话被隐藏后，如何向用户呈现任务、提供自然的项目管理？聊天窗口可能是路径依赖；交互可能更多发生在领域特化界面（如 GitHub Issue/PR）；过渡期还需支持中途介入、接管、实时协同。</td></tr>
+      <tr><td>03</td><td><strong>上下文边界与 A2A</strong><br>从单实例到组织</td><td>单实例默认把服务范围内信息汇总在同一全局上下文；组织需要划分共享与隔离边界。多个彼此隔离的实例（个人助手 vs 团队 Super-agent）之间，需要安全、可靠的 Agent 间通信（A2A，不特指某个协议）。</td></tr>
+    </table>
+    <div class="figcap" style="margin-top:18px"><b>图 11.1</b> 三个开放问题：双层架构扩展、脱离 Session 的协作形态、跨实例的上下文边界与 A2A。</div>
+    <div class="callout" style="margin-top:16px">第 8.4 节「安全与隐私」单独放在下一页：它不是与这三项并列的普通问题，而是决定 Super-agent 能否走出小范围可信环境的前提。</div>
+    <div class="plain" style="margin-top:16px;font-size:20px;color:var(--muted)">三个问题共同指向：当前方案依赖单实例、单全局上下文与较小可信范围；扩展会同时改变架构、交互与通信边界。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">12 / 14</div></div>
+</div></body></html>

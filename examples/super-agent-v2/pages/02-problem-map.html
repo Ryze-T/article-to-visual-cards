@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">01 · 问题</div>
+    <h1 class="small">瓶颈不是模型，是<span class="accent-orange">人的注意力</span></h1>
+    <p class="lead">一个人通常只能同时跟进 3–5 个活跃 Session；Agent 被绑在单次手动会话里，跨任务就变成人的记忆与切换成本。</p>
+    <svg width="948" height="470" viewBox="0 0 948 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p2-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+      </defs>
+      <rect x="30" y="24" width="420" height="390" rx="22" fill="#F8E1DB" stroke="rgba(182,67,53,.35)" stroke-width="2"/>
+      <text x="54" y="64" font-size="21" font-weight="750" fill="#8E3025">今天：一个 Session 一个任务</text>
+      <circle cx="120" cy="220" r="44" fill="#FFFDF8" stroke="#B64335" stroke-width="2.5"/>
+      <text x="120" y="214" text-anchor="middle" font-size="20" font-weight="750" fill="#17272E">用户</text>
+      <text x="120" y="240" text-anchor="middle" font-size="16" fill="#58696D">人的注意力</text>
+      <g font-size="17" font-weight="700" fill="#17272E">
+        <rect x="222" y="120" width="184" height="46" rx="12" fill="#FFFDF8" stroke="#B64335" stroke-width="1.8"/><text x="240" y="149">Session 1 · 方案 A</text>
+        <rect x="222" y="178" width="184" height="46" rx="12" fill="#FFFDF8" stroke="#B64335" stroke-width="1.8"/><text x="240" y="207">Session 2 · PR 评审</text>
+        <rect x="222" y="236" width="184" height="46" rx="12" fill="#FFFDF8" stroke="#B64335" stroke-width="1.8"/><text x="240" y="265">Session 3 · 修 CI</text>
+        <rect x="222" y="294" width="184" height="46" rx="12" fill="#FFFDF8" stroke="#B64335" stroke-width="1.8"/><text x="240" y="323">Session 4 · 跟进</text>
+      </g>
+      <g stroke="#B64335" stroke-width="2" fill="none">
+        <path d="M160 198 L218 146"/><path d="M160 208 L218 202"/><path d="M160 232 L218 258"/><path d="M160 244 L218 314"/>
+      </g>
+      <text x="54" y="392" font-size="18" fill="#8E3025">人被迫记住每个 Session 的上下文，还要手动切换</text>
+      <rect x="498" y="24" width="420" height="390" rx="22" fill="#E0F0EA" stroke="rgba(20,118,110,.35)" stroke-width="2"/>
+      <text x="522" y="64" font-size="21" font-weight="750" fill="#0E5B55">Super-agent：一个连续实体</text>
+      <rect x="540" y="110" width="150" height="64" rx="16" fill="#FFFDF8" stroke="#14766E" stroke-width="2"/>
+      <text x="615" y="150" text-anchor="middle" font-size="20" font-weight="750" fill="#17272E">用户</text>
+      <path d="M690 142 L744 142" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p2-t)"/>
+      <rect x="752" y="104" width="140" height="76" rx="16" fill="#14766E"/>
+      <text x="822" y="138" text-anchor="middle" font-size="20" font-weight="750" fill="#fff">Router</text>
+      <text x="822" y="162" text-anchor="middle" font-size="15" fill="#DDF3EE">全局连续 · 分派</text>
+      <g stroke="#14766E" stroke-width="2.2" fill="none" marker-end="url(#p2-t)">
+        <path d="M822 180 C822 216, 700 226, 640 240"/>
+        <path d="M822 180 C822 220, 822 240, 822 264"/>
+        <path d="M822 180 C822 250, 826 290, 826 322"/>
+      </g>
+      <g font-size="17" font-weight="700" fill="#17272E" text-anchor="middle">
+        <rect x="550" y="244" width="132" height="52" rx="12" fill="#FBE7DA" stroke="#D45D2E" stroke-width="1.8"/><text x="616" y="276">Worker A</text>
+        <rect x="756" y="268" width="132" height="52" rx="12" fill="#FBE7DA" stroke="#D45D2E" stroke-width="1.8"/><text x="822" y="300">Worker B</text>
+        <rect x="760" y="326" width="132" height="52" rx="12" fill="#FBE7DA" stroke="#D45D2E" stroke-width="1.8"/><text x="826" y="358">Worker C</text>
+      </g>
+      <text x="522" y="404" font-size="18" fill="#0E5B55">用户面对同一个 Agent；Session 退居实现细节</text>
+    </svg>
+    <div class="figcap"><b>图 1.1</b> 从「人手动管理多个 Session」到「一个连续实体在底层分派任务」。</div>
+    <table class="table" style="margin-top:14px">
+      <tr><th style="width:120px">四个特征</th><td>连续：跨信道像一个 Agent</td><td>高效：并行推进多任务</td><td>主动：观察环境事件</td><td>持久：长期在线、自愈</td></tr>
+      <tr><th>五个模块</th><td>双层架构</td><td>事件驱动</td><td>面向人的交互</td><td>存算分离 + Watchdog</td></tr>
+    </table>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">02 / 14</div></div>
+</div></body></html>

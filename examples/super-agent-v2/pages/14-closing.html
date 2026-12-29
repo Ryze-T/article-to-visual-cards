@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">13 · 收束</div>
+    <h1 class="small">把经典系统思想，<span class="accent-teal">带进 Agent</span></h1>
+    <p class="lead">双层架构、事件驱动、异步多信道、存算分离与 Watchdog，共同把 Agent 从被动对话窗口推向持续在线的协作者。</p>
+    <svg width="948" height="310" viewBox="0 0 948 310" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p14-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+      </defs>
+      <line x1="60" y1="150" x2="888" y2="150" stroke="rgba(23,39,46,.2)" stroke-width="3"/>
+      <g font-size="18" font-weight="750" fill="#17272E" text-anchor="middle">
+        <circle cx="140" cy="150" r="14" fill="#14766E"/><text x="140" y="106">架构思路</text><text x="140" y="196" font-size="16" font-weight="500" fill="#58696D">双层 / 事件 / 存算 / Watchdog</text>
+        <circle cx="390" cy="150" r="14" fill="#355F89"/><text x="390" y="106">原型</text><text x="390" y="196" font-size="16" font-weight="500" fill="#58696D">dsh-superagent-prototype</text>
+        <circle cx="650" cy="150" r="14" fill="#D45D2E"/><text x="650" y="106">内部实例</text><text x="650" y="196" font-size="16" font-weight="500" fill="#58696D">持续参与内部研发</text>
+        <circle cx="860" cy="150" r="14" fill="#B64335"/><text x="860" y="106">边界</text><text x="860" y="196" font-size="16" font-weight="500" fill="#58696D">非正式产品</text>
+      </g>
+      <path d="M154 150 L376 150" stroke="#14766E" stroke-width="2.5" marker-end="url(#p14-t)"/>
+      <path d="M404 150 L636 150" stroke="#14766E" stroke-width="2.5" marker-end="url(#p14-t)"/>
+      <path d="M664 150 L846 150" stroke="#14766E" stroke-width="2.5" marker-end="url(#p14-t)"/>
+      <text x="474" y="270" text-anchor="middle" font-size="18" fill="#58696D">文章是一篇面向工程实践的架构思路探讨；部分设计在原型插件中实现，原型不是正式产品</text>
+    </svg>
+    <div class="figcap"><b>图 13.1</b> 从架构思路到内部实例：文章描述的是探索与原型，不是 DeepSeek 正式产品路线图。</div>
+    <div class="plain" style="margin-top:24px">
+      <p><strong>三个可带走的判断：</strong></p>
+      <p>1. Session 是系统的实现细节，不应成为用户的认知负担；用户面对的是一个连续实体。</p>
+      <p>2. 系统设计比提示词更稳定：Router 不直接执行，Worker 隔离执行并统一向 Router 汇报。</p>
+      <p>3. 规模、长程记忆、A2A 与安全隐私仍未解决；当前的低复杂度运作依赖一系列工程与场景简化。</p>
+    </div>
+    <div class="callout" style="margin-top:18px">作者：DeepSeek Harness 团队（Yujia Qiao 等） · 来源：知乎原文（403）经公开转载整理 · 本图册为读者整理，非原作者配图</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">14 / 14</div></div>
+</div></body></html>

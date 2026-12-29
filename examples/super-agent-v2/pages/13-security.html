@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">12 · 开放问题（二）</div>
+    <h1 class="xsmall">云端被攻破，为什么会波及<span class="accent-red">端侧设备</span></h1>
+    <p class="lead">事件驱动扩大了不可信输入面；云端 Loop 与端侧 daemon 的连接默认建立在彼此受信任的前提上。</p>
+    <svg width="948" height="560" viewBox="0 0 948 560" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p13-r" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#B64335"/></marker>
+        <marker id="p13-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+      </defs>
+      <text x="30" y="36" font-size="19" font-weight="750" fill="#58696D">风险路径 1：云端失守 → 端侧设备被控制</text>
+      <rect x="30" y="58" width="190" height="76" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+      <text x="50" y="90" font-size="18" font-weight="750" fill="#9E421E">不可信输入</text>
+      <text x="50" y="114" font-size="15" fill="#58696D">环境事件 / 提示词注入</text>
+      <path d="M220 96 C260 96, 280 96, 310 96" fill="none" stroke="#B64335" stroke-width="2.5" marker-end="url(#p13-r)"/>
+      <rect x="316" y="50" width="230" height="92" rx="18" fill="#F8E1DB" stroke="#B64335" stroke-width="2.5"/>
+      <text x="340" y="88" font-size="19" font-weight="750" fill="#8E3025">云端 Agent Loop</text>
+      <text x="340" y="116" font-size="16" fill="#58696D">被入侵 / 被攻破</text>
+      <path d="M546 96 C590 96, 610 96, 650 96" fill="none" stroke="#B64335" stroke-width="2.5" marker-end="url(#p13-r)"/>
+      <rect x="656" y="42" width="262" height="110" rx="18" fill="#FFFDF8" stroke="#B64335" stroke-width="2"/>
+      <text x="680" y="76" font-size="18" font-weight="750" fill="#17272E">所有已连接的端侧设备</text>
+      <text x="680" y="104" font-size="16" fill="#58696D">私有代码 · 敏感数据</text>
+      <text x="680" y="128" font-size="16" fill="#58696D">本地凭据 · 内网环境</text>
+      <text x="30" y="236" font-size="19" font-weight="750" fill="#58696D">风险路径 2：凭据进入模型上下文 → 正常执行中泄露</text>
+      <rect x="30" y="258" width="230" height="76" rx="16" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/>
+      <text x="50" y="290" font-size="18" font-weight="750" fill="#355F89">端侧环境中的凭据</text>
+      <text x="50" y="314" font-size="15" fill="#58696D">可被工具读取</text>
+      <path d="M260 296 C310 296, 340 296, 380 296" fill="none" stroke="#B64335" stroke-width="2.5" marker-end="url(#p13-r)"/>
+      <rect x="386" y="258" width="230" height="76" rx="16" fill="#F8E1DB" stroke="#B64335" stroke-width="2"/>
+      <text x="406" y="290" font-size="18" font-weight="750" fill="#8E3025">模型上下文</text>
+      <text x="406" y="314" font-size="15" fill="#58696D">凭据泄露风险</text>
+      <path d="M616 296 C670 296, 700 296, 740 296" fill="none" stroke="#B64335" stroke-width="2.5" marker-end="url(#p13-r)"/>
+      <rect x="746" y="258" width="172" height="76" rx="16" fill="#FFFDF8" stroke="#B64335" stroke-width="2"/>
+      <text x="832" y="290" text-anchor="middle" font-size="17" font-weight="750" fill="#8E3025">外部可见</text>
+      <text x="832" y="314" text-anchor="middle" font-size="15" fill="#58696D">泄露 / 滥用</text>
+      <rect x="30" y="386" width="888" height="130" rx="20" fill="#E0F0EA" stroke="rgba(20,118,110,.35)" stroke-width="2"/>
+      <text x="54" y="426" font-size="21" font-weight="750" fill="#0E5B55">希望达到的边界</text>
+      <text x="54" y="462" font-size="18" fill="#17272E">· 让 Agent 能在完全不接触凭据本身的情况下使用凭据，避免凭据进入上下文。</text>
+      <text x="54" y="492" font-size="18" fill="#17272E">· 否则 Super-agent 只能在一个很小且可信的范围工作；要走向更广泛应用，必须同时解决安全问题。</text>
+    </svg>
+    <div class="figcap"><b>图 12.1</b> 安全与隐私的两个风险面：云端被攻破会波及端侧设备；凭据进入上下文会在正常执行中泄露。</div>
+    <div class="callout" style="margin-top:18px"><strong>为什么是前提：</strong>安全决定云端 Loop 能连接多少端侧设备，也决定能否走出小范围可信环境。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">13 / 14</div></div>
+</div></body></html>

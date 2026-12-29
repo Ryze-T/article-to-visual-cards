@@ -1,0 +1,12 @@
+{
+  "width": 1080,
+  "height": 1440,
+  "requirePageNumber": true,
+  "requireKicker": true,
+  "requireFigures": true,
+  "requirePng": true,
+  "checkSize": true,
+  "pageNumberClass": "pageno",
+  "kickerClass": "kicker",
+  "figurePattern": "图\\s*(\\d+\\.\\d+)"
+}

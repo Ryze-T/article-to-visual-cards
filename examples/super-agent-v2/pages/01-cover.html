@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page cover">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:30px">
+    <div class="kicker">ARCHITECTURE NOTE · 架构解读</div>
+    <h1>Super-agent：<br>从单会话到<span class="accent-teal">持续在线</span></h1>
+    <p class="cover-sub">双层架构 · 事件驱动 · 全双工交互 · 存算分离 · Watchdog</p>
+    <div class="cover-meta">技术架构 / 工程方案 · 14 页理解组图</div>
+    <div class="stance">原文是架构思路探讨，不是 DeepSeek 现有产品功能介绍；原型不是正式产品</div>
+    <div class="cover-art" style="height:540px">
+      <svg width="948" height="540" viewBox="0 0 948 540" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+        <defs>
+          <marker id="c-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+          <marker id="c-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+        </defs>
+        <text x="30" y="36" font-size="19" font-weight="750" fill="#58696D" letter-spacing="1.5">用户与工作信道</text>
+        <rect x="30" y="58" width="176" height="132" rx="18" fill="#E5EDF5" stroke="rgba(53,95,137,.4)" stroke-width="2"/>
+        <text x="50" y="94" font-size="21" font-weight="750" fill="#355F89">IM / GitHub</text>
+        <text x="50" y="124" font-size="18" fill="#17272E">群消息 · PR 评论</text>
+        <text x="50" y="152" font-size="18" fill="#17272E">邮件 · 日程 · CI</text>
+        <text x="50" y="178" font-size="17" fill="#58696D">环境事件 Trigger</text>
+        <path d="M206 122 C250 122, 260 150, 294 166" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#c-t)"/>
+        <rect x="300" y="70" width="300" height="196" rx="24" fill="#E0F0EA" stroke="#14766E" stroke-width="2.5"/>
+        <rect x="322" y="92" width="256" height="40" rx="20" fill="#14766E"/>
+        <text x="450" y="119" text-anchor="middle" font-size="19" font-weight="750" fill="#fff">Router · 常驻全局序点</text>
+        <text x="322" y="166" font-size="19" fill="#17272E">· 承接人类交互与对外回复</text>
+        <text x="322" y="196" font-size="19" fill="#17272E">· 汇总跨任务信息与决策</text>
+        <text x="322" y="226" font-size="19" fill="#17272E">· 不直接执行具体任务</text>
+        <text x="322" y="254" font-size="17" fill="#58696D">通常可用较轻量模型</text>
+        <path d="M600 168 C650 168, 650 106, 690 106" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#c-o)"/>
+        <path d="M600 168 C650 168, 650 192, 690 192" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#c-o)"/>
+        <path d="M600 168 C650 168, 650 278, 690 278" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#c-o)"/>
+        <text x="680" y="36" font-size="19" font-weight="750" fill="#58696D" letter-spacing="1.5">隔离执行的 Worker</text>
+        <g font-size="19" font-weight="700" fill="#17272E">
+          <rect x="696" y="68" width="216" height="76" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/><text x="716" y="100">Worker A</text><text x="716" y="126" font-size="16" font-weight="500" fill="#58696D">完整工具 · 最强模型</text>
+          <rect x="696" y="154" width="216" height="76" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/><text x="716" y="186">Worker B</text><text x="716" y="212" font-size="16" font-weight="500" fill="#58696D">上下文隔离</text>
+          <rect x="696" y="240" width="216" height="76" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/><text x="716" y="272">Worker C</text><text x="716" y="298" font-size="16" font-weight="500" fill="#58696D">内部可再有 Subagent</text>
+        </g>
+        <path d="M820 316 C800 380, 760 400, 700 414" fill="none" stroke="#D45D2E" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#c-o)"/>
+        <text x="760" y="360" font-size="16" fill="#9E421E">关键结论向 Router 汇报</text>
+        <rect x="300" y="340" width="300" height="80" rx="18" fill="#E5EDF5" stroke="rgba(53,95,137,.4)" stroke-width="2"/>
+        <text x="322" y="374" font-size="20" font-weight="750" fill="#355F89">持久化 Session 状态</text>
+        <text x="322" y="402" font-size="17" fill="#58696D">云端数据库；计算无状态、可替换</text>
+        <path d="M450 266 L450 336" fill="none" stroke="#355F89" stroke-width="2.5" marker-end="url(#c-t)"/>
+        <rect x="300" y="448" width="300" height="64" rx="16" fill="#ECEAE2" stroke="rgba(23,39,46,.2)" stroke-width="2"/>
+        <text x="450" y="476" text-anchor="middle" font-size="18" font-weight="750" fill="#17272E">端侧 daemon → 本地环境 / 工具链</text>
+        <text x="450" y="500" text-anchor="middle" font-size="16" fill="#58696D">不保存会话状态；环境留在原地</text>
+        <path d="M450 420 L450 444" fill="none" stroke="#58696D" stroke-width="2" stroke-dasharray="6 5"/>
+      </svg>
+    </div>
+    <div class="figcap" style="margin-top:12px"><b>图 0.1</b> Super-agent 的核心分工：Router 保持连续与对外交互，Worker 隔离执行，状态与执行环境分离。</div>
+  </div>
+  <div class="cover-note">根据 DeepSeek Harness 团队（Yujia Qiao 等）原文改编 · 14 页 · 非原作者配图</div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">01 / 14</div></div>
+</div></body></html>

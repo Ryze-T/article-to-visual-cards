@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">09 · 实验 7.1</div>
+    <h1 class="small">分工靠架构，<span class="accent-teal">不靠模型自觉</span></h1>
+    <p class="lead">约 300 条消息、约 20 条工作请求、每种方案重复 5 次；编码工作用只消耗时间的工具代替，衡量调度与协作能力。</p>
+    <table class="table" style="margin-top:8px">
+      <tr><th style="width:190px">方案</th><th>关键行为</th><th>完成时间 / 已知结果</th><th>备注</th></tr>
+      <tr class="highlight"><td>Super-agent</td><td>双层架构 + 订阅直通</td><td>p50 <strong>12.4 min</strong>；p95 <strong>15.7 min</strong></td><td>读缓存 token 高于单 Session：用更多 token 换更短、更稳</td></tr>
+      <tr><td>单 Session + 中性提示</td><td>5 次中 0 次调用 Subagent</td><td>p95 <strong>29.5 min</strong>（p50 未报告）</td><td>工作都在主 Session，被新消息打断</td></tr>
+      <tr><td>单 Session + 优先委派</td><td>5 次中 4 次委派</td><td>整体仍慢于 Super-agent；1 次自行执行形成长尾</td><td>具体分位数未报告</td></tr>
+      <tr><td>去掉直通的 Super-agent</td><td>Router 承担后续事件转发</td><td>完成时间与完整版基本一致</td><td>Router 决定数 <strong>+30%</strong>；读缓存 token <strong>2323 万 → 3177 万</strong>（约 +37%）</td></tr>
+    </table>
+    <div class="figcap" style="margin-top:16px"><b>图 9.1</b> 消融实验的已知结果：Super-agent 的完成时间更短、更稳定；直通不提高完成速度，但显著节省 Router 开销。</div>
+    <div class="callout" style="margin-top:16px"><strong>测量边界：</strong>实验基于合成负载与简化环境，部分设置还可以更严谨；编码工作用只消耗时间的工具代替。以上数字仅作为初步参考，不能用单点结果替代完整分位数。</div>
+    <div class="plain" style="margin-top:18px;font-size:21px;color:var(--muted)">关键结论不是「提示词写得更用力」，而是让 Router 在系统层面不直接执行具体工作、Worker 只接收所订阅 Thread 的消息。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">10 / 14</div></div>
+</div></body></html>

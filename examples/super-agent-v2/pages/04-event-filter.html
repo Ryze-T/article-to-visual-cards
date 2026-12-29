@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">03 · 事件驱动</div>
+    <h1 class="xsmall">先让程序挡掉噪音，再让模型判断</h1>
+    <p class="lead">输入从人类逐条提示词变成环境事件 Trigger；真实事件流是「高噪音、低触发率」，不能每条都调用大模型。</p>
+    <svg width="948" height="590" viewBox="0 0 948 590" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p4-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+        <marker id="p4-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+      </defs>
+      <text x="30" y="34" font-size="19" font-weight="750" fill="#58696D" letter-spacing="1.5">环境事件流</text>
+      <g font-size="18" font-weight="700" fill="#17272E">
+        <rect x="30" y="54" width="180" height="54" rx="12" fill="#E5EDF5" stroke="rgba(53,95,137,.35)"/><text x="50" y="87">群聊消息</text>
+        <rect x="30" y="118" width="180" height="54" rx="12" fill="#E5EDF5" stroke="rgba(53,95,137,.35)"/><text x="50" y="151">邮件 / 日程</text>
+        <rect x="30" y="182" width="180" height="54" rx="12" fill="#E5EDF5" stroke="rgba(53,95,137,.35)"/><text x="50" y="215">PR 评论</text>
+        <rect x="30" y="246" width="180" height="54" rx="12" fill="#E5EDF5" stroke="rgba(53,95,137,.35)"/><text x="50" y="279">CI 结果</text>
+      </g>
+      <path d="M210 164 C270 164, 290 164, 330 164" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p4-t)"/>
+      <text x="228" y="148" font-size="16" fill="#58696D">Trigger</text>
+      <path d="M340 40 L560 70 L560 258 L340 288 Z" fill="#E0F0EA" stroke="#14766E" stroke-width="2.5"/>
+      <text x="364" y="94" font-size="22" font-weight="750" fill="#0E5B55">Fast Path · 程序层</text>
+      <text x="364" y="128" font-size="17" fill="#17272E">来源 · 群组 · 白名单</text>
+      <text x="364" y="158" font-size="17" fill="#17272E">确定性规则准入</text>
+      <text x="364" y="188" font-size="17" fill="#17272E">仅响应 / 候选 / 忽略</text>
+      <text x="364" y="226" font-size="16" fill="#58696D">低延迟、低成本</text>
+      <text x="364" y="252" font-size="16" fill="#58696D">挡掉大部分噪音</text>
+      <path d="M560 164 C610 164, 630 164, 670 164" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p4-o)"/>
+      <text x="580" y="148" font-size="16" fill="#58696D">候选事件</text>
+      <rect x="676" y="74" width="242" height="180" rx="20" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2.5"/>
+      <text x="698" y="114" font-size="21" font-weight="750" fill="#9E421E">Slow Path · 语义层</text>
+      <text x="698" y="150" font-size="17" fill="#17272E">LLM 按提示词策略</text>
+      <text x="698" y="178" font-size="17" fill="#17272E">+ 上下文判断是否行动</text>
+      <text x="698" y="218" font-size="16" fill="#9E421E">语义层 = 自然语言扩展点</text>
+      <path d="M676 230 C620 260, 520 280, 440 280" fill="none" stroke="#D45D2E" stroke-width="2.2" stroke-dasharray="7 6"/>
+      <text x="430" y="306" font-size="17" fill="#58696D">被挡掉：不进入模型，保持安静</text>
+      <rect x="676" y="286" width="242" height="64" rx="16" fill="#17272E"/>
+      <text x="797" y="326" text-anchor="middle" font-size="17" font-weight="750" fill="#fff">需要行动 → 路由 / 执行</text>
+      <rect x="30" y="380" width="888" height="150" rx="20" fill="#FFFDF8" stroke="rgba(23,39,46,.16)" stroke-width="2"/>
+      <text x="54" y="420" font-size="21" font-weight="750" fill="#17272E">为什么不是「每条都问模型」？</text>
+      <text x="54" y="456" font-size="19" fill="#17272E">· 对每个事件调用大模型，延迟与算力成本都难以承受。</text>
+      <text x="54" y="486" font-size="19" fill="#17272E">· 明确、稳定的高频判断固化为代码；模型只处理需要语义理解的候选事件。</text>
+      <text x="54" y="514" font-size="18" fill="#58696D">类比计算机系统：灵活但高成本的 Slow Path，配合低延迟的 Fast Path。</text>
+    </svg>
+    <div class="figcap"><b>图 3.1</b> 两级过滤：确定性程序做 Fast Path，模型只处理需要语义理解的候选事件。</div>
+    <div class="source-note"><div class="label">原文对照</div><p>“如果对每个事件都调用大模型从头判断，延迟和算力成本都会难以承受。”</p><p class="zh">对应本页：Fast Path 用确定性代码挡掉大部分噪音；Slow Path 只处理候选事件。</p></div>
+    <div class="callout" style="margin-top:16px"><strong>工程含义：</strong>Fast Path 不是缓存，而是把明确、稳定的高频判断固化为代码；Slow Path 保留自然语言策略的灵活性。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">04 / 14</div></div>
+</div></body></html>

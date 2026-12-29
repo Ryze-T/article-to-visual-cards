@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">10 · 实验 7.2</div>
+    <h1 class="small">积压越多，<span class="accent-orange">单个决定越便宜</span></h1>
+    <p class="lead">Router 调用真实模型、Worker 使用 Mock 模型；Trigger 到达速率从约 1 条/分钟升到约 40 条/分钟。</p>
+    <svg width="948" height="500" viewBox="0 0 948 500" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <text x="30" y="36" font-size="18" font-weight="750" fill="#58696D">每行独立缩放，只比较行内变化</text>
+      <text x="420" y="36" font-size="17" font-weight="750" fill="#58696D">约 1 条/分钟</text>
+      <text x="720" y="36" font-size="17" font-weight="750" fill="#58696D">约 40 条/分钟</text>
+      <g>
+        <text x="30" y="104" font-size="19" font-weight="750" fill="#17272E">平均 batch 大小</text>
+        <rect x="420" y="78" width="79" height="34" rx="8" fill="#E0F0EA" stroke="#14766E"/>
+        <text x="459" y="102" text-anchor="middle" font-size="18" font-weight="750" fill="#0E5B55">1.0</text>
+        <rect x="720" y="78" width="220" height="34" rx="8" fill="#E0F0EA" stroke="#14766E"/>
+        <text x="830" y="102" text-anchor="middle" font-size="18" font-weight="750" fill="#0E5B55">2.8</text>
+        <text x="420" y="138" font-size="16" fill="#58696D">积压被合并进一次调用</text>
+      </g>
+      <g>
+        <text x="30" y="226" font-size="19" font-weight="750" fill="#17272E">单次请求耗时</text>
+        <rect x="420" y="200" width="141" height="34" rx="8" fill="#E5EDF5" stroke="#355F89"/>
+        <text x="490" y="224" text-anchor="middle" font-size="18" font-weight="750" fill="#355F89">2.5 s</text>
+        <rect x="720" y="200" width="220" height="34" rx="8" fill="#E5EDF5" stroke="#355F89"/>
+        <text x="830" y="224" text-anchor="middle" font-size="18" font-weight="750" fill="#355F89">3.9 s</text>
+        <text x="420" y="260" font-size="16" fill="#58696D">增长慢于 batch 大小</text>
+      </g>
+      <g>
+        <text x="30" y="348" font-size="19" font-weight="750" fill="#17272E">单个决定分摊的推理时间</text>
+        <rect x="420" y="322" width="220" height="34" rx="8" fill="#F8E1DB" stroke="#B64335"/>
+        <text x="530" y="346" text-anchor="middle" font-size="18" font-weight="750" fill="#8E3025">6.4 s</text>
+        <rect x="720" y="322" width="55" height="34" rx="8" fill="#E0F0EA" stroke="#14766E"/>
+        <text x="747" y="346" text-anchor="middle" font-size="18" font-weight="750" fill="#0E5B55">1.6 s</text>
+        <text x="420" y="382" font-size="16" fill="#58696D">从 6.4 s 降到 1.6 s</text>
+      </g>
+      <rect x="30" y="420" width="888" height="56" rx="14" fill="#17272E"/>
+      <text x="474" y="454" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">批处理上限：上下文长度 + 模型一轮能准确处理的 Trigger 数</text>
+    </svg>
+    <div class="figcap"><b>图 10.1</b> 批处理把积压合并进一次调用：单次请求增长慢于 batch，单个决定分摊的推理时间从 6.4 s 降到 1.6 s。</div>
+    <div class="callout" style="margin-top:16px"><strong>与 7.1 的关系：</strong>去掉直通会让 Router 峰值负载增加，但实验仍未触及单 Router 的吞吐瓶颈；因此当前团队规模下，无需过早水平切分 Router、牺牲全局上下文连续性。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">11 / 14</div></div>
+</div></body></html>

@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">06 · 面向人的交互</div>
+    <h1 class="small">后台跑长任务，<span class="accent-orange">前台随时接新消息</span></h1>
+    <p class="lead">经典 ReAct Loop 同步阻塞；异步 ReAct Loop 用 start()/stop() 把前台对话与后台执行解耦。</p>
+    <svg width="948" height="430" viewBox="0 0 948 430" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p7-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+        <marker id="p7-r" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#B64335"/></marker>
+      </defs>
+      <text x="30" y="36" font-size="19" font-weight="750" fill="#58696D">经典 ReAct Loop</text>
+      <line x1="170" y1="72" x2="900" y2="72" stroke="rgba(23,39,46,.2)" stroke-width="2"/>
+      <rect x="40" y="42" width="130" height="52" rx="12" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/><text x="105" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#17272E">用户输入</text>
+      <rect x="200" y="42" width="220" height="52" rx="12" fill="#F8E1DB" stroke="#B64335" stroke-width="2"/><text x="310" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#8E3025">run() 阻塞等待工具</text>
+      <rect x="450" y="42" width="150" height="52" rx="12" fill="#E0F0EA" stroke="#14766E" stroke-width="2"/><text x="525" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#0E5B55">工具完成</text>
+      <rect x="630" y="42" width="130" height="52" rx="12" fill="#FFFDF8" stroke="rgba(23,39,46,.25)" stroke-width="2"/><text x="695" y="75" text-anchor="middle" font-size="17" font-weight="700" fill="#17272E">回复</text>
+      <rect x="450" y="112" width="230" height="44" rx="12" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/><text x="565" y="140" text-anchor="middle" font-size="16" font-weight="700" fill="#9E421E">新用户消息只能等待</text>
+      <path d="M170 68 L196 68" stroke="#58696D" stroke-width="2" marker-end="url(#p7-t)"/>
+      <path d="M420 68 L446 68" stroke="#58696D" stroke-width="2" marker-end="url(#p7-t)"/>
+      <path d="M600 68 L626 68" stroke="#58696D" stroke-width="2" marker-end="url(#p7-t)"/>
+      <text x="30" y="222" font-size="19" font-weight="750" fill="#58696D">异步 ReAct Loop</text>
+      <line x1="170" y1="260" x2="900" y2="260" stroke="rgba(23,39,46,.2)" stroke-width="2"/>
+      <rect x="40" y="230" width="130" height="52" rx="12" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/><text x="105" y="263" text-anchor="middle" font-size="17" font-weight="700" fill="#17272E">用户输入</text>
+      <rect x="200" y="230" width="170" height="52" rx="12" fill="#E0F0EA" stroke="#14766E" stroke-width="2"/><text x="285" y="255" text-anchor="middle" font-size="16" font-weight="700" fill="#0E5B55">start() 立即返回</text><text x="285" y="274" text-anchor="middle" font-size="14" fill="#58696D">Started</text>
+      <rect x="400" y="230" width="200" height="52" rx="12" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/><text x="500" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#9E421E">后台工具继续运行</text>
+      <rect x="630" y="230" width="220" height="52" rx="12" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/><text x="740" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="#355F89">新消息在当前推理步后处理</text>
+      <rect x="400" y="312" width="200" height="46" rx="12" fill="#E0F0EA" stroke="#14766E" stroke-width="2"/><text x="500" y="341" text-anchor="middle" font-size="16" font-weight="700" fill="#0E5B55">完成后作为新事件投递</text>
+      <path d="M170 256 L196 256" stroke="#58696D" stroke-width="2" marker-end="url(#p7-t)"/>
+      <path d="M370 256 L396 256" stroke="#58696D" stroke-width="2" marker-end="url(#p7-t)"/>
+      <path d="M600 256 L626 256" stroke="#58696D" stroke-width="2" marker-end="url(#p7-t)"/>
+      <path d="M500 282 L500 308" stroke="#14766E" stroke-width="2" marker-end="url(#p7-t)"/>
+      <text x="630" y="340" font-size="16" fill="#58696D">可用 stop() 主动终止过长后台命令</text>
+    </svg>
+    <div class="figcap"><b>图 6.1</b> 异步 ReAct Loop 消除后台工具对前台的阻塞；不同信道使用不同输出规范。</div>
+    <table class="table" style="margin-top:12px">
+      <tr><th style="width:180px">信道</th><th>交互目标</th><th>输出规范</th></tr>
+      <tr><td>IM 等即时通讯</td><td>低打扰、轻量沟通</td><td>只在需要决策或验收时通知；只问直接问题、给简短结论；单次回复不超过 100 词</td></tr>
+      <tr><td>GitHub / 邮件 / 文档</td><td>结构化、高信息密度交付</td><td>按项目规范写清问题背景、改动说明与验证结果；可直接起草结构化邮件与文档摘要</td></tr>
+    </table>
+    <div class="callout" style="margin-top:12px">状态说明：异步任务机制已在 DeepSeek Harness 中实现，但<strong>尚未默认开启</strong>。</div>
+    <div class="plain" style="margin-top:16px;font-size:20px;color:var(--muted)">另一个关键点：Worker 的推理过程和工具调用不会直接输出到外部信道，由 Router 统一回复，避免多个会话各自回复造成混乱。</div>
+    <div class="callout" style="margin-top:10px"><strong>事件驱动的延伸 · 投机执行：</strong>不确定结果是否被采用时，根据环境信号在后台提前尝试；有价值就交付，无价值就丢弃。例：会议邀约先备草稿；群反馈先静默复现，确认后才交付。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">07 / 14</div></div>
+</div></body></html>

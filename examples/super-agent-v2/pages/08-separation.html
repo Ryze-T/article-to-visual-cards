@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">07 · 持久在线</div>
+    <h1 class="small">Loop 在云端，状态在数据库，<span class="accent-teal">环境留在原地</span></h1>
+    <p class="lead">两步解耦：先把计算与状态分开，再把云端 Loop 与重状态执行环境分开。</p>
+    <svg width="948" height="590" viewBox="0 0 948 590" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p8-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+        <marker id="p8-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+      </defs>
+      <rect x="30" y="24" width="888" height="300" rx="24" fill="#FFFDF8" stroke="rgba(23,39,46,.16)" stroke-width="2"/>
+      <text x="54" y="64" font-size="19" font-weight="750" fill="#58696D" letter-spacing="1.5">云端</text>
+      <rect x="54" y="88" width="370" height="200" rx="20" fill="#E0F0EA" stroke="#14766E" stroke-width="2.5"/>
+      <text x="80" y="128" font-size="22" font-weight="750" fill="#0E5B55">无状态弹性计算</text>
+      <text x="80" y="164" font-size="19" fill="#17272E">Agent Loop</text>
+      <text x="80" y="196" font-size="18" fill="#17272E">可水平扩展、重启或替换</text>
+      <text x="80" y="228" font-size="18" fill="#17272E">不保存会话状态</text>
+      <text x="80" y="260" font-size="17" fill="#58696D">推进推理与工具调用</text>
+      <path d="M424 188 L480 188" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p8-t)"/>
+      <path d="M480 214 L424 214" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p8-t)"/>
+      <text x="452" y="176" font-size="15" fill="#58696D">读写</text>
+      <rect x="488" y="88" width="400" height="200" rx="20" fill="#E5EDF5" stroke="#355F89" stroke-width="2.5"/>
+      <text x="514" y="128" font-size="22" font-weight="750" fill="#355F89">持久化状态</text>
+      <text x="514" y="164" font-size="19" fill="#17272E">Session / 任务连续性</text>
+      <text x="514" y="196" font-size="18" fill="#17272E">存入数据库，脱离单台设备生命周期</text>
+      <text x="514" y="228" font-size="18" fill="#17272E">云端持久在线的基础</text>
+      <text x="514" y="260" font-size="17" fill="#58696D">状态与计算可独立扩展</text>
+      <rect x="30" y="358" width="888" height="190" rx="24" fill="#ECEAE2" stroke="rgba(23,39,46,.18)" stroke-width="2"/>
+      <text x="54" y="398" font-size="19" font-weight="750" fill="#58696D" letter-spacing="1.5">端侧 / 真实执行环境</text>
+      <rect x="54" y="420" width="260" height="100" rx="18" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2.5"/>
+      <text x="78" y="456" font-size="21" font-weight="750" fill="#9E421E">轻量 daemon</text>
+      <text x="78" y="486" font-size="17" fill="#17272E">只执行命令与返回结果</text>
+      <text x="78" y="510" font-size="17" fill="#58696D">不保存会话状态</text>
+      <path d="M314 470 C380 470, 420 470, 472 470" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p8-o)"/>
+      <text x="350" y="452" font-size="15" fill="#9E421E">按需接入</text>
+      <rect x="480" y="420" width="200" height="100" rx="18" fill="#FFFDF8" stroke="#D45D2E" stroke-width="2"/>
+      <text x="504" y="456" font-size="19" font-weight="750" fill="#17272E">本地代码 / 凭据</text>
+      <text x="504" y="486" font-size="17" fill="#58696D">未提交修改 · 内网服务</text>
+      <text x="504" y="510" font-size="17" fill="#58696D">特定硬件 / 工具链</text>
+      <rect x="698" y="420" width="190" height="100" rx="18" fill="#FFFDF8" stroke="rgba(23,39,46,.2)" stroke-width="2"/>
+      <text x="722" y="456" font-size="19" font-weight="750" fill="#17272E">BYOM / 云端机器</text>
+      <text x="722" y="486" font-size="17" fill="#58696D">也可接入托管机器</text>
+      <text x="722" y="510" font-size="17" fill="#58696D">支持间歇在线设备</text>
+      <text x="474" y="570" text-anchor="middle" font-size="18" fill="#58696D">与 Anthropic「脑手分离」一致；这里首先接入的是用户日常使用、可能间歇在线的个人机器</text>
+    </svg>
+    <div class="figcap"><b>图 7.1</b> 计算、状态与环境分两层解耦：云端保持连续，端侧 daemon 按需接入真实环境。</div>
+    <div class="callout" style="margin-top:18px"><strong>设计取舍：</strong>环境留在原地，不复制上云；云端只保留无状态 Loop 与持久化状态。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">08 / 14</div></div>
+</div></body></html>

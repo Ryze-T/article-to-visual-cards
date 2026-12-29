@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">05 · 上下文</div>
+    <h1 class="small">上下文窗口是 Cache，<span class="accent-teal">不是仓库</span></h1>
+    <p class="lead">注入太多挤占窗口、稀释注意力；注入太少迫使模型反复读工具。用局部性决定什么留在窗口内。</p>
+    <svg width="948" height="600" viewBox="0 0 948 600" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p6-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+        <marker id="p6-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+      </defs>
+      <rect x="30" y="24" width="430" height="270" rx="22" fill="#E0F0EA" stroke="#14766E" stroke-width="2.2"/>
+      <text x="54" y="64" font-size="21" font-weight="750" fill="#0E5B55">窗口内 · Inline</text>
+      <text x="54" y="102" font-size="18" fill="#17272E">从最少信息开始：对象 ID + 内容摘要</text>
+      <text x="54" y="136" font-size="18" fill="#17272E">近期高概率用到 → 直接放进当前上下文</text>
+      <text x="54" y="170" font-size="18" fill="#17272E">例：前 50 字、相邻消息</text>
+      <text x="54" y="196" font-size="18" fill="#17272E">所回复消息、相邻评论</text>
+      <rect x="54" y="218" width="382" height="52" rx="14" fill="#FFFDF8" stroke="rgba(20,118,110,.35)"/>
+      <text x="74" y="244" font-size="17" font-weight="750" fill="#0E5B55">目标</text>
+      <text x="74" y="264" font-size="16" fill="#58696D">省掉额外工具调用往返，保持窗口高密度</text>
+      <rect x="488" y="24" width="430" height="270" rx="22" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2.2"/>
+      <text x="512" y="64" font-size="21" font-weight="750" fill="#9E421E">窗口外 · Spill</text>
+      <text x="512" y="102" font-size="18" fill="#17272E">超出窗口预算 / 低频使用的完整信息</text>
+      <text x="512" y="136" font-size="18" fill="#17272E">留在窗口外，只保留引用或摘要</text>
+      <text x="512" y="170" font-size="18" fill="#17272E">例：长内容截断，保留续读入口</text>
+      <rect x="512" y="198" width="382" height="64" rx="14" fill="#FFFDF8" stroke="rgba(212,93,46,.35)"/>
+      <text x="532" y="226" font-size="17" font-weight="750" fill="#9E421E">按需读取</text>
+      <text x="532" y="248" font-size="17" fill="#58696D">模型需要完整内容时，再调用工具读取</text>
+      <path d="M488 154 C470 154, 466 154, 456 154" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p6-o)"/>
+      <text x="432" y="142" font-size="15" fill="#9E421E">读取</text>
+      <text x="54" y="340" font-size="21" font-weight="750" fill="#17272E">链式召回：沿引用图逐跳展开</text>
+      <g font-size="17" font-weight="700" fill="#17272E">
+        <rect x="54" y="376" width="186" height="86" rx="16" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/>
+        <text x="74" y="408">当前消息</text><text x="74" y="434" font-size="15" font-weight="500" fill="#58696D">ID + 摘要</text>
+        <rect x="286" y="376" width="186" height="86" rx="16" fill="#E0F0EA" stroke="#14766E" stroke-width="2"/>
+        <text x="306" y="408">Thread</text><text x="306" y="434" font-size="15" font-weight="500" fill="#58696D">内联关联对象 ID</text>
+        <rect x="518" y="376" width="186" height="86" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+        <text x="538" y="408">Worker Session</text><text x="538" y="434" font-size="15" font-weight="500" fill="#58696D">再内联下一跳 ID</text>
+        <rect x="750" y="376" width="168" height="86" rx="16" fill="#FFFDF8" stroke="rgba(23,39,46,.25)" stroke-width="2"/>
+        <text x="770" y="408">评审 Thread</text><text x="770" y="434" font-size="15" font-weight="500" fill="#58696D">按需继续展开</text>
+      </g>
+      <g stroke="#14766E" stroke-width="2.5" fill="none" marker-end="url(#p6-t)">
+        <path d="M240 419 L282 419"/><path d="M472 419 L514 419"/><path d="M704 419 L746 419"/>
+      </g>
+      <text x="474" y="514" text-anchor="middle" font-size="18" fill="#58696D">每次召回返回结果本身也遵循 Inline &amp; Spill，因此可以顺着引用逐跳展开</text>
+      <rect x="30" y="542" width="888" height="42" rx="12" fill="#17272E"/>
+      <text x="474" y="570" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">目标：既不让窗口被撑爆，也不让 Router 在长程运行中丢失先前上下文</text>
+    </svg>
+    <div class="figcap"><b>图 5.1</b> Inline 把高概率信息放进窗口，Spill 把长内容留在窗口外；链式召回沿对象引用逐跳展开。</div>
+    <div class="callout" style="margin-top:18px"><strong>工程含义：</strong>Inline &amp; Spill 一致地应用到 Trigger、Thread、Worker Session 等对象，就得到按需展开的链式召回；Router 不必把全量历史放进窗口。</div>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">06 / 14</div></div>
+</div></body></html>

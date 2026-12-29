@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1080, initial-scale=1"><link rel="stylesheet" href="../styles.css"></head><body>
+<div class="page">
+  <div class="top"><div class="brand"><span class="brand-mark"></span><span>SUPER-AGENT · 架构图解</span></div><div class="top-right">DEEPSEEK HARNESS TEAM</div></div>
+  <div class="main" style="padding-top:28px">
+    <div class="kicker">02 · 双层架构</div>
+    <h1 class="small">Router 管<span class="accent-teal">连续</span>，Worker 管<span class="accent-orange">吞吐</span></h1>
+    <p class="lead">把「维护全局连续性」与「高并发执行」拆到两层；Session 退居实现细节，不再成为用户的认知负担。</p>
+    <svg width="948" height="470" viewBox="0 0 948 470" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Hiragino Sans GB, sans-serif">
+      <defs>
+        <marker id="p3-t" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#14766E"/></marker>
+        <marker id="p3-o" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto"><path d="M0,0 L9,5 L0,10 z" fill="#D45D2E"/></marker>
+      </defs>
+      <rect x="30" y="24" width="190" height="88" rx="16" fill="#E5EDF5" stroke="#355F89" stroke-width="2"/>
+      <text x="50" y="56" font-size="20" font-weight="750" fill="#355F89">用户 / 信道</text>
+      <text x="50" y="80" font-size="16" fill="#58696D">IM · GitHub</text>
+      <text x="50" y="102" font-size="16" fill="#58696D">邮件 · CI</text>
+      <path d="M220 62 C270 62, 290 82, 320 96" fill="none" stroke="#14766E" stroke-width="2.5" marker-end="url(#p3-t)"/>
+      <rect x="326" y="44" width="300" height="136" rx="22" fill="#E0F0EA" stroke="#14766E" stroke-width="2.5"/>
+      <text x="350" y="82" font-size="22" font-weight="750" fill="#0E5B55">Router 层</text>
+      <text x="350" y="112" font-size="18" fill="#17272E">全局序点 · 协调 · 记忆</text>
+      <text x="350" y="140" font-size="18" fill="#17272E">对外回复 · 不直接执行任务</text>
+      <text x="350" y="166" font-size="17" fill="#58696D">可不配 Bash</text>
+      <path d="M626 104 C676 104, 690 90, 720 78" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p3-o)"/>
+      <path d="M626 104 C676 104, 690 152, 720 168" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p3-o)"/>
+      <path d="M626 104 C676 104, 690 226, 720 242" fill="none" stroke="#D45D2E" stroke-width="2.5" marker-end="url(#p3-o)"/>
+      <g>
+        <rect x="726" y="44" width="196" height="72" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+        <text x="746" y="76" font-size="20" font-weight="750" fill="#17272E">Worker A</text>
+        <text x="746" y="100" font-size="16" fill="#58696D">隔离上下文 · 完整工具</text>
+        <rect x="726" y="132" width="196" height="72" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+        <text x="746" y="164" font-size="20" font-weight="750" fill="#17272E">Worker B</text>
+        <text x="746" y="188" font-size="16" fill="#58696D">通常用最强模型</text>
+        <rect x="726" y="220" width="196" height="72" rx="16" fill="#FBE7DA" stroke="#D45D2E" stroke-width="2"/>
+        <text x="746" y="252" font-size="20" font-weight="750" fill="#17272E">Worker C</text>
+        <text x="746" y="276" font-size="16" fill="#58696D">内部可再有 Subagent</text>
+      </g>
+      <path d="M824 292 C824 350, 500 360, 476 170" fill="none" stroke="#D45D2E" stroke-width="2.2" stroke-dasharray="7 6" marker-end="url(#p3-o)"/>
+      <text x="520" y="352" font-size="17" fill="#9E421E">Worker 不直接对人说话；统一向 Router 汇报</text>
+      <rect x="30" y="300" width="350" height="90" rx="16" fill="#FFFDF8" stroke="rgba(23,39,46,.18)"/>
+      <text x="50" y="334" font-size="19" font-weight="750" fill="#17272E">与 Agent Team 的区别</text>
+      <text x="50" y="362" font-size="17" fill="#58696D">Team Lead 深入单任务拆解；Router 只做任务间高层分派</text>
+    </svg>
+    <div class="figcap"><b>图 2.1</b> 双层架构：Router 统一承接人类交互与跨任务协调，Worker 在隔离上下文中并发执行。</div>
+    <table class="table" style="margin-top:14px">
+      <tr><th style="width:150px">对照</th><th>Router 层</th><th>Worker 层</th></tr>
+      <tr><td>核心职责</td><td>全局序点、协调、记忆、对外交互、任务分派</td><td>专注执行单一任务，向 Router 汇报状态与结论</td></tr>
+      <tr><td>模型与工具</td><td>通常较轻量；甚至可以不配 Bash</td><td>通常最强模型；挂载完整执行工具</td></tr>
+      <tr><td>内部结构</td><td>可批处理、可水平切分；切分越细连续性越低</td><td>可再拆 Subagent / Agent Team，对 Router 透明</td></tr>
+    </table>
+  </div>
+  <div class="foot"><div class="source">原文：DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》 · 据公开转载整理，非原作者配图</div><div class="pageno">03 / 14</div></div>
+</div></body></html>
