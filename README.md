@@ -45,7 +45,7 @@ Skills 列表通常在会话启动时加载；如果 Agent 提示当前会话暂
 
 English one-liner:
 
-> Install the `article-to-visual-cards` skill from https://github.com/Ryze-T/article-to-visual-cards: detect the current harness's skills directory, copy the `article-to-visual-cards/` folder there, verify `SKILL.md` loads, and report the installed path.
+> Install the `article-to-visual-cards` skill from https://github.com/Ryze-T/article-to-visual-cards: detect the current harness's skills directory, copy the `article-to-visual-cards/` folder there, verify `SKILL.md`, references, and scripts are complete, report the installed path, and tell me to start a new session if the current session cannot hot-load new skills.
 
 ## 使用
 
@@ -213,7 +213,7 @@ It focuses on comprehension rather than template-filling:
 
 Install by sending your agent one sentence:
 
-> Install the `article-to-visual-cards` skill from https://github.com/Ryze-T/article-to-visual-cards: detect the current harness's skills directory, copy the `article-to-visual-cards/` folder there, verify `SKILL.md` loads, and report the installed path.
+> Install the `article-to-visual-cards` skill from https://github.com/Ryze-T/article-to-visual-cards: detect the current harness's skills directory, copy the `article-to-visual-cards/` folder there, verify `SKILL.md`, references, and scripts are complete, report the installed path, and tell me to start a new session if the current session cannot hot-load new skills.
 
 Then ask:
 
