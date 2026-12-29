@@ -37,9 +37,11 @@
 
 不需要自己找 skills 目录，也不需要手动配置。把下面这句话直接发给你的 Agent：
 
-> 请从 https://github.com/Ryze-T/article-to-visual-cards 安装 `article-to-visual-cards` Skill：自行识别当前 harness 的 Skills 目录，把仓库里的 `article-to-visual-cards/` 目录复制过去，确认 `SKILL.md` 可被加载，并告诉我安装路径。
+> 请从 https://github.com/Ryze-T/article-to-visual-cards 安装 `article-to-visual-cards` Skill：自行识别当前 harness 的 Skills 目录，把仓库里的 `article-to-visual-cards/` 目录复制过去，核对 `SKILL.md`、references 和脚本完整，并告诉我安装路径；如果当前会话不会热刷新 Skills 列表，请提示我新开会话验证。
 
 不同 harness 的 Skills 目录约定不同，Agent 会自行判断当前环境应该放在哪里。
+
+Skills 列表通常在会话启动时加载；如果 Agent 提示当前会话暂时识别不到新 Skill，新开一个会话即可，不需要重复安装。
 
 English one-liner:
 
