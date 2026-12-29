@@ -11,9 +11,9 @@
 - 图注：封面 `图 0.1`，第 N 页（从 1 起）使用 `图 (N-1).1`；多图用 .1/.2。
 - 正文/图内标注尽量 ≥23px；密集页拆页，不靠缩小字号。
 
-## 可选配置
+## 自动参数（Agent 内部使用）
 
-在 deck 根目录放 `deck.json`，或给校验脚本传参数：
+Agent 根据内容自动在 deck 根目录写入 `deck.json`，或给校验脚本传参数；用户无需手动配置：
 
 ```json
 {
@@ -39,5 +39,5 @@
 ## 渲染与校验
 
 - 渲染单页示例：`chrome --headless=new --disable-gpu --hide-scrollbars --window-size=1080,1440 --force-device-scale-factor=1 --screenshot=png/NN.png file:///.../pages/NN.html`。
-- 校验：`node scripts/validate-deck.mjs <deck-dir>`；按模板配置传入参数。
+- 校验：`node scripts/validate-deck.mjs <deck-dir>`；按模板自动参数传入。
 - 复用旧页必须同步改：页码、章节序号、图号、图注；再跑校验。

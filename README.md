@@ -2,7 +2,7 @@
 
 把已有长文、技术博客、商业/公司分析、观点评论、访谈播客、论文解读、新闻事件或产品教程，改编成一组简明、可分享的**视觉卡片 / 理解组图**。
 
-这是一个 **MiniMax Code 用户级 Skill**，附带一个完整的 **super-agent** 实战示例。
+这是一个 **harness 无关的 Agent Skill**：只要当前 harness 支持以 `SKILL.md` 描述的 Skills，就可以加载使用。仓库附带一个完整的 **super-agent** 实战示例。
 
 > 命名说明：早期名为 `article-to-tutorial-cards`，现已更名为 `article-to-visual-cards`；旧的中文触发话术仍然保留。
 
@@ -29,27 +29,21 @@
 
 - **文章类型 Profile**：技术架构/工程方案、商业/公司分析、观点/评论/Essay、访谈/播客、论文/研究解读、新闻/事件梳理、教程/产品使用。
 - **默认竖版模板**：1080×1440 HTML/CSS + SVG，可编辑源稿与逐页 PNG。
-- **可配置**：尺寸、页码、章节号、图号、封面、PNG 输出、CSS 类名、图号正则都可通过 `deck.json` 或命令行配置。
+- **自动适配**：Agent 根据文章语言、类型和内容自动选择版式、尺寸、页码/图号规则；用户无需手动配置。
 - **形式校验脚本**：检查页码、章节序号、图号重复/缺失、PNG 数量与尺寸。
 - **交付验收**：逐页目视检查、图文一致性、并列数量自检、去冗余、评分表与返工门槛。
 
-## 安装
+## 安装：把一句话发给你的 Agent
 
-将仓库中的 Skill 目录复制到 MiniMax Code 的用户级 Skill 目录：
+不需要自己找 skills 目录，也不需要手动配置。把下面这句话直接发给你的 Agent：
 
-```bash
-git clone https://github.com/Ryze-T/article-to-visual-cards.git
-mkdir -p ~/.minimax/skills
-cp -R article-to-visual-cards/article-to-visual-cards ~/.minimax/skills/article-to-visual-cards
-```
+> 请从 https://github.com/Ryze-T/article-to-visual-cards 安装 `article-to-visual-cards` Skill：自行识别当前 harness 的 Skills 目录，把仓库里的 `article-to-visual-cards/` 目录复制过去，确认 `SKILL.md` 可被加载，并告诉我安装路径。
 
-也可以使用软链接：
+不同 harness 的 Skills 目录约定不同，Agent 会自行判断当前环境应该放在哪里。
 
-```bash
-ln -s "$(pwd)/article-to-visual-cards/article-to-visual-cards" ~/.minimax/skills/article-to-visual-cards
-```
+English one-liner:
 
-安装后，在 MiniMax Code 中直接说出触发话术即可，不需要手动指定脚本。
+> Install the `article-to-visual-cards` skill from https://github.com/Ryze-T/article-to-visual-cards: detect the current harness's skills directory, copy the `article-to-visual-cards/` folder there, verify `SKILL.md` loads, and report the installed path.
 
 ## 使用
 
@@ -80,44 +74,21 @@ ln -s "$(pwd)/article-to-visual-cards/article-to-visual-cards" ~/.minimax/skills
 <deck>/
 ├── source/source.md      # 原文存档与来源
 ├── storyboard.md         # 知识覆盖清单 + 逐页分镜 + 图号
-├── deck.json             # 可选：模板与校验配置
+├── deck.json             # 可选：Agent 自动生成的内部参数
 ├── styles.css            # 模板样式
 ├── pages/01-*.html ...   # 可编辑源稿
-└── png/01-*.png ...      # 按配置导出的成品
+└── png/01-*.png ...      # 自动导出的成品
 ```
 
-## 配置
+## 自动适配，无需手动配置
 
-在 deck 根目录放 `deck.json`：
+默认由 Agent 根据文章语言、类型和内容自动选择模板与参数：默认 1080×1440 竖版、中文图号等。
 
-```json
-{
-  "width": 1080,
-  "height": 1440,
-  "requirePageNumber": true,
-  "requireKicker": true,
-  "requireFigures": true,
-  "requirePng": true,
-  "checkSize": true,
-  "pageNumberClass": "pageno",
-  "kickerClass": "kicker",
-  "figurePattern": "图\\s*(\\d+\\.\\d+)"
-}
-```
-
-不需要某条规则时设为 `false`，或给校验脚本传参数：
-
-```bash
-node article-to-visual-cards/scripts/validate-deck.mjs <deck-dir> \
-  --width 1200 --height 1600 \
-  --no-pageno --no-kicker --no-figures --allow-missing-png
-```
-
-支持参数：`--width`、`--height`、`--any-size`、`--no-pageno`、`--no-kicker`、`--no-figures`、`--allow-missing-png`、`--config FILE`。
+如果你用自然语言提出“横版”“不要页码”“允许无图页”“只给核心图编号”等要求，Agent 会自动调整内部参数和校验规则。你不需要编辑配置文件，也不需要手动运行校验脚本。
 
 ## 校验与复现
 
-校验示例：
+以下命令由 Agent 自动执行；这里列出以便人工复核或复现示例。
 
 ```bash
 node article-to-visual-cards/scripts/validate-deck.mjs examples/super-agent-v2
@@ -224,11 +195,11 @@ done
 - 需要本机有 Chrome/Chromium 才能批量导出 PNG；没有渲染器时只能交付源稿并说明未导出 PNG。
 - 原文不可访问时只能使用公开转载或用户补充材料；不能凭空补齐论证链。
 - 评分为自评，不等同于外部客观评分；仍需人工逐页目视检查。
-- 这是一个 MiniMax Code Skill，不绑定其他 Agent 平台。
+- 这是 harness 无关的 Agent Skill；具体 Skills 目录、加载方式和工具权限由当前 harness 决定。
 
 ## English Overview
 
-**article-to-visual-cards** is a MiniMax Code skill that turns long-form articles into a set of shareable visual cards / understanding decks.
+**article-to-visual-cards** is a harness-agnostic Agent Skill that turns long-form articles into a set of shareable visual cards / understanding decks.
 
 It focuses on comprehension rather than template-filling:
 
@@ -238,7 +209,11 @@ It focuses on comprehension rather than template-filling:
 - validation script for numbering, figure captions, PNG count and size;
 - mandatory page-by-page visual review and a 10-point scoring gate.
 
-Install the skill folder into `~/.minimax/skills/article-to-visual-cards`, then ask in MiniMax Code:
+Install by sending your agent one sentence:
+
+> Install the `article-to-visual-cards` skill from https://github.com/Ryze-T/article-to-visual-cards: detect the current harness's skills directory, copy the `article-to-visual-cards/` folder there, verify `SKILL.md` loads, and report the installed path.
+
+Then ask:
 
 > 根据这篇文章快速生成理解组图：<article-url>
 
